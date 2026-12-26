@@ -1,4 +1,4 @@
-# ND Inventario
+# OX Inventory Redesign
 
 [English](README.md) · **Español**
 
@@ -6,7 +6,7 @@ Un rediseño de [ox_inventory](https://github.com/overextended/ox_inventory) par
 
 ![El inventario: maletero, filtros, tienda con cesta, ropa y ajustes](capturas/inventario.webp)
 
-**[Descargar la última versión](../../releases/latest/download/ox_inventory.zip)** · [Tienda de ND Development](https://nd-development.vercel.app/) · [Discord](https://discord.gg/vtxjDhjAUp)
+**[Descargar la última versión](../../releases/latest/download/ox-inventory-redesign.zip)** · [Tienda de ND Development](https://nd-development.vercel.app/) · [Discord](https://discord.gg/vtxjDhjAUp)
 
 Interfaz grabada en el navegador con objetos de muestra. En el juego, tu personaje sale en el hueco del centro.
 
@@ -37,7 +37,7 @@ Lo demás es ox_inventory 2.48.3 sin tocar: tus datos, tus objetos y los scripts
 
 1. Haz una copia de tu carpeta `ox_inventory`.
 2. Guarda de la tuya la carpeta `data` y las imágenes de `web/images`.
-3. Descarga [`ox_inventory.zip`](../../releases/latest/download/ox_inventory.zip) y pon esa carpeta en su sitio, con el mismo nombre.
+3. Descarga [`ox-inventory-redesign.zip`](../../releases/latest/download/ox-inventory-redesign.zip) y pon la carpeta `ox_inventory` que trae dentro en su sitio, con ese mismo nombre.
 4. Copia encima tu `data` y tus imágenes.
 5. Reinicia el servidor.
 

@@ -1,4 +1,4 @@
-# ND Inventario
+# OX Inventory Redesign
 
 **English** · [Español](README.es.md)
 
@@ -6,7 +6,7 @@ A redesign of [ox_inventory](https://github.com/overextended/ox_inventory) for F
 
 ![The inventory: trunk, filters, shop with basket, clothes and settings](capturas/en/inventario.webp)
 
-**[Download the latest version](../../releases/latest/download/ox_inventory.zip)** · [ND Development store](https://nd-development.vercel.app/) · [Discord](https://discord.gg/vtxjDhjAUp)
+**[Download the latest version](../../releases/latest/download/ox-inventory-redesign.zip)** · [ND Development store](https://nd-development.vercel.app/) · [Discord](https://discord.gg/vtxjDhjAUp)
 
 Interface recorded in a browser with sample items. In game, your character fills the gap in the middle.
 
@@ -37,7 +37,7 @@ Everything else is ox_inventory 2.48.3 untouched: your data, your items and the 
 
 1. Back up your `ox_inventory` folder.
 2. From yours, keep the `data` folder and the images in `web/images`.
-3. Download [`ox_inventory.zip`](../../releases/latest/download/ox_inventory.zip) and put that folder in place, with the same name.
+3. Download [`ox-inventory-redesign.zip`](../../releases/latest/download/ox-inventory-redesign.zip) and put the `ox_inventory` folder inside it in place, with that same name.
 4. Copy your `data` and images over it.
 5. Restart the server.
 

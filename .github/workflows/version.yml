@@ -6,7 +6,7 @@ permissions:
   contents: write
 env:
   # al cambiarla en main se publica una versión nueva
-  VERSION: 2.48.3-nd.1
+  VERSION: 2.48.3-nd.2
 jobs:
   compilar:
     runs-on: ubuntu-latest
@@ -23,11 +23,11 @@ jobs:
         run: |
           mkdir -p salida/ox_inventory
           tar c --exclude=./.git --exclude=./.github --exclude=./capturas --exclude=./salida --exclude=node_modules . | tar x -C salida/ox_inventory
-          cd salida && zip -qr ox_inventory.zip ox_inventory
+          cd salida && zip -qr ox-inventory-redesign.zip ox_inventory
       - uses: actions/upload-artifact@v4
         with:
-          name: ox_inventory
-          path: salida/ox_inventory.zip
+          name: ox-inventory-redesign
+          path: salida/ox-inventory-redesign.zip
           retention-days: 5
       - name: Publicar si es nueva
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
@@ -35,4 +35,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "v$VERSION" >/dev/null 2>&1 && exit 0
-          gh release create "v$VERSION" salida/ox_inventory.zip --target "$GITHUB_SHA" --title "ND Inventario 1.0" --notes-file .github/notas.md
+          gh release create "v$VERSION" salida/ox-inventory-redesign.zip --target "$GITHUB_SHA" --title "OX Inventory Redesign 1.0.1" --notes-file .github/notas.md
+          gh release edit v2.48.3-nd.1 --title "OX Inventory Redesign 1.0"
