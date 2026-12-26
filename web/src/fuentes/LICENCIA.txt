@@ -1,0 +1,3 @@
+Azabache Suave deriva de Syne. Copyright 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+Se distribuye con la SIL Open Font License 1.1: https://openfontlicense.org
+Puedes usarla y modificarla libremente; no se puede vender la fuente por sí sola.

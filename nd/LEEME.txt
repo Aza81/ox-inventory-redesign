@@ -1,0 +1,37 @@
+OX INVENTORY, REDISEÑO ND
+
+Basado en ox_inventory 2.48.3.
+
+Instalar
+  1. Haz una copia de tu carpeta ox_inventory.
+  2. De la tuya, guarda la carpeta data y las imágenes de web/images.
+  3. Pon esta carpeta en su sitio, con el mismo nombre: ox_inventory.
+  4. Copia encima tu carpeta data y tus imágenes.
+  5. Reinicia el servidor.
+
+Si has cambiado los .lua de ox_inventory
+  No cambies la carpeta entera. Copia solo web/build y nd a la tuya y, en
+  fxmanifest.lua, deja client_script así:
+
+    client_scripts {
+        'init.lua',
+        'nd/config.lua',
+        'nd/cliente.lua',
+    }
+
+  Y en server.cfg, para que se vea a tu personaje sin desenfoque:
+
+    setr inventory:screenblur false
+
+Configurar
+  nd/config.lua: qué objetos son comida o salud, qué rareza tiene cada uno y si
+  se puede quitar la ropa desde el inventario.
+  Rarezas: comun, poco_comun, raro, epico, legendario.
+  Un objeto suelto también puede llevarla en sus datos: metadata.rareza.
+
+Idioma
+  setr ox:locale es
+
+Licencia
+  ox_inventory es de Overextended, con licencia GPL-3.0. Esta versión lleva la
+  misma. Iconos: Phosphor, licencia MIT.

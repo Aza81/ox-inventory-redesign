@@ -6,6 +6,7 @@ import { useAppSelector } from '../../store';
 import ClockIcon from '../utils/icons/ClockIcon';
 import { getItemUrl } from '../../helpers';
 import Divider from '../utils/Divider';
+import { kilos, numero, rareza, T } from '../../nd/datos';
 import Markdown from '../utils/Markdown';
 
 const SlotTooltip: React.ForwardRefRenderFunction<
@@ -43,6 +44,7 @@ const SlotTooltip: React.ForwardRefRenderFunction<
               <p>{item.metadata?.type}</p>
             )}
           </div>
+          {rareza(item) && <span className="rareza" data-rareza={rareza(item)}>{T(`rareza_${rareza(item)}`, rareza(item))}</span>}
           <Divider />
           {description && (
             <div className="tooltip-description">
@@ -51,6 +53,11 @@ const SlotTooltip: React.ForwardRefRenderFunction<
           )}
           {inventoryType !== 'crafting' ? (
             <>
+              {item.weight > 0 && (
+                <p>
+                  {T('peso', 'Peso')}: {item.weight >= 1000 ? `${kilos(item.weight)} kg` : `${numero(item.weight)} g`}
+                </p>
+              )}
               {item.durability !== undefined && (
                 <p>
                   {Locale.ui_durability}: {Math.trunc(item.durability)}

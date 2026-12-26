@@ -30,22 +30,12 @@ const ItemNotification = React.forwardRef(
     const itemUrl = getItemUrl(slotItem);
 
     return (
-      <div
-        className="item-notification-item-box"
-        style={{
-          backgroundImage: itemUrl ? `url(${itemUrl})` : 'none',
-          ...props.style,
-        }}
-        ref={ref}
-      >
-        <div className="item-slot-wrapper">
-          <div className="item-notification-action-box">
-            <p>{props.item.text}</p>
-          </div>
-          <div className="inventory-slot-label-box">
-            <div className="inventory-slot-label-text">{slotItem.metadata?.label || Items[slotItem.name]?.label}</div>
-          </div>
-        </div>
+      <div className="aviso" style={props.style} ref={ref}>
+        <img src={itemUrl} alt="" />
+        <span>
+          <b>{slotItem.metadata?.label || Items[slotItem.name]?.label || slotItem.name}</b>
+          <small>{props.item.text}</small>
+        </span>
       </div>
     );
   }
@@ -71,14 +61,14 @@ export const ItemNotificationsProvider = ({ children }: { children: React.ReactN
   };
 
   useNuiEvent<[item: SlotWithItem, text: string, count?: number]>('itemNotify', ([item, text, count]) => {
-    add({ item: item, text: count ? `${Locale[text]} ${count}x` : `${Locale[text]}` });
+    add({ item: item, text: count ? `${Locale[text]} ${count}` : `${Locale[text]}` });
   });
 
   return (
     <ItemNotificationsContext.Provider value={{ add }}>
       {children}
       {createPortal(
-        <TransitionGroup className="item-notification-container">
+        <TransitionGroup className="avisos">
           {queue.values.map((notification, index) => (
             <Fade key={`item-notification-${index}`}>
               <ItemNotification item={notification.item} ref={notification.ref} />

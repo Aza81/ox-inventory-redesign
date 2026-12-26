@@ -1,0 +1,38 @@
+name: Compilar y publicar
+on:
+  push:
+  pull_request:
+permissions:
+  contents: write
+env:
+  # al cambiarla en main se publica una versión nueva
+  VERSION: 2.48.3-nd.1
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - name: Preparar el zip
+        run: |
+          mkdir -p salida/ox_inventory
+          tar c --exclude=./.git --exclude=./.github --exclude=./capturas --exclude=./salida --exclude=node_modules . | tar x -C salida/ox_inventory
+          cd salida && zip -qr ox_inventory.zip ox_inventory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ox_inventory
+          path: salida/ox_inventory.zip
+          retention-days: 5
+      - name: Publicar si es nueva
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "v$VERSION" >/dev/null 2>&1 && exit 0
+          gh release create "v$VERSION" salida/ox_inventory.zip --target "$GITHUB_SHA" --title "ND Inventario 1.0" --notes-file .github/notas.md

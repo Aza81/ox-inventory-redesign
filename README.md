@@ -1,64 +1,87 @@
-<div align="center">
+# ND Inventario
 
-# ox_inventory
+**English** · [Español](README.es.md)
 
-A complete and modern inventory system for FiveM, providing a flexible slot-based inventory with support for shops, stashes, crafting, and vehicle storage.
+A redesign of [ox_inventory](https://github.com/overextended/ox_inventory) for FiveM: your items on the right, the trunk or shop on the left, and your character in the middle.
 
-[![](https://img.shields.io/github/downloads/overextended/ox_inventory/total?style=for-the-badge&logo=github)](https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip)
-[![](https://img.shields.io/github/downloads/overextended/ox_inventory/latest/total?style=for-the-badge&logo=github)](https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip)
-[![](https://img.shields.io/github/v/release/overextended/ox_inventory?style=for-the-badge&logo=github)](https://github.com/overextended/ox_inventory/releases/latest/)\
-[![](https://badges.5metrics.dev/ox_inventory/serverRank.svg?style=for-the-badge)](https://5metrics.dev/resource/ox_inventory)
-[![](https://badges.5metrics.dev/ox_inventory/servers.svg?style=for-the-badge)](https://5metrics.dev/resource/ox_inventory)
-[![](https://badges.5metrics.dev/ox_inventory/players.svg?style=for-the-badge)](https://5metrics.dev/resource/ox_inventory)
+![The inventory: trunk, filters, shop with basket, clothes and settings](capturas/en/inventario.webp)
 
-Refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines and to see our Contributor License Agreement.\
-Refer to [NOTICE.md](./NOTICE.md) for additional information and legal notices.
+**[Download the latest version](../../releases/latest/download/ox_inventory.zip)** · [ND Development store](https://nd-development.vercel.app/) · [Discord](https://discord.gg/vtxjDhjAUp)
 
-</div>
+Interface recorded in a browser with sample items. In game, your character fills the gap in the middle.
 
-## 📚 Documentation
+| Shop with basket | Workbench | Clothes | Settings |
+| --- | --- | --- | --- |
+| ![Shop](capturas/en/tienda.png) | ![Workbench](capturas/en/taller.png) | ![Clothes](capturas/en/ropa.png) | ![Settings](capturas/en/ajustes.png) |
 
-https://overextended.dev/docs/ox_inventory
+## What it adds
 
-## 💾 Download
+- **Backpack:** quick slots, category filters and search.
+- **Shops with a basket:** pick several products and pay once.
+- **Workbench:** shows which materials you have and which are missing.
+- **Clothes:** take off and put on each item from the inventory.
+- **Rarities:** five levels, each with its own colour.
+- **Use, give and drop:** drag the item to the bar at the bottom.
+- **Settings for each player:** colour, size, side and item names.
+- **Status:** health, armour, hunger and thirst.
 
-https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
+Everything else is ox_inventory 2.48.3 untouched: your data, your items and the scripts that use it stay the same.
 
-## Supported frameworks
+## Requirements
 
-We do not guarantee compatibility or support for third-party resources.
+- Qbox or ESX
+- [oxmysql](https://github.com/overextended/oxmysql) and [ox_lib](https://github.com/overextended/ox_lib)
+- OneSync
 
-- [ox_core](https://github.com/overextended/ox_core)
-- [esx](https://github.com/esx-framework/esx_core)
-- [qbox](https://github.com/Qbox-project/qbx_core)
-- [nd_core](https://github.com/ND-Framework/ND_Core)
+## Install
 
-## ✨ Features
+1. Back up your `ox_inventory` folder.
+2. From yours, keep the `data` folder and the images in `web/images`.
+3. Download [`ox_inventory.zip`](../../releases/latest/download/ox_inventory.zip) and put that folder in place, with the same name.
+4. Copy your `data` and images over it.
+5. Restart the server.
 
-- Server-side security ensures interactions with items, shops, and stashes are all validated.
-- Logging for important events, such as purchases, item movement, and item creation or removal.
-- Supports player-owned vehicles, licenses, and group systems implemented by frameworks.
-- Fully synchronised, allowing multiple players to [access the same inventory](https://user-images.githubusercontent.com/65407488/230926091-c0033732-d293-48c9-9d62-6f6ae0a8a488.mp4).
+GitHub's "Code › Download ZIP" button doesn't include the built interface. Use the release zip.
 
-### Items
+<details>
+<summary>If you have edited the ox_inventory .lua files</summary>
 
-- Inventory items are stored per-slot, with customisable metadata to support item uniqueness.
-- Overrides default weapon-system with weapons as items.
-- Weapon attachments and ammo system, including special ammo types.
-- Durability, allowing items to be depleted or removed overtime.
-- Internal item system provides secure and easy handling for item use effects.
-- Compatibility with 3rd party framework item registration.
+Copy only `web/build` and `nd` into your folder, plus the `ui_nd_` texts from `locales`. In `fxmanifest.lua`, set `client_scripts` like this:
 
-### Shops
+```lua
+client_scripts {
+    'init.lua',
+    'nd/config.lua',
+    'nd/cliente.lua',
+}
+```
 
-- Restricted access based on groups and licenses.
-- Support different currency for items (black money, poker chips, etc).
+And in `server.cfg`, to see your character without blur:
 
-### Stashes
+```
+setr inventory:screenblur false
+```
 
-- Personal stashes, linking a stash with a specific identifier or creating per-player instances.
-- Restricted access based on groups.
-- Registration of new stashes from any resource.
-- Containers allow access to stashes when using an item, like a paperbag or backpack.
-- Access gloveboxes and trunks for any vehicle.
-- Random item generation inside dumpsters and unowned vehicles.
+</details>
+
+## Configure
+
+In [`nd/config.lua`](nd/config.lua) you choose which items count as food or health, their rarity, and whether clothes can be taken off. A single item can also carry its rarity in its data, with `metadata.rareza`: `comun`, `poco_comun`, `raro`, `epico` or `legendario` (common to legendary).
+
+The language comes from ox_lib: `setr ox:locale en`. The redesign is available in English and Spanish.
+
+## Build the interface
+
+```
+cd web
+npm install --legacy-peer-deps
+npm run build
+```
+
+## Credits and license
+
+ox_inventory is the work of [Overextended](https://github.com/overextended): Linden, Luke, Dunak and contributors. ND Development is not affiliated with them; please report problems with this redesign here.
+
+Licensed under [GPL-3.0 or later](LICENSE), like the original. Use it, change it and share it, as long as you keep the license, the notices in [NOTICE.md](NOTICE.md) and the source open. Changes are listed in [CAMBIOS.md](CAMBIOS.md) (in Spanish).
+
+Interface icons: [Phosphor](https://phosphoricons.com), MIT. Item images: the ones that ship with ox_inventory, by [yaroph](https://forum.cfx.re/u/yaroph/). Title font: derived from [Syne](https://gitlab.com/bonjour-monde/fonderie/syne-typeface), OFL 1.1.

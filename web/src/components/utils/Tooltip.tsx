@@ -3,6 +3,9 @@ import React, { useEffect } from 'react';
 import { useAppSelector } from '../../store';
 import SlotTooltip from '../inventory/SlotTooltip';
 
+const raton = { clientX: 0, clientY: 0 };
+window.addEventListener('mousemove', ({ clientX, clientY }) => Object.assign(raton, { clientX, clientY }));
+
 const Tooltip: React.FC = () => {
   const hoverData = useAppSelector((state) => state.tooltip);
 
@@ -34,6 +37,7 @@ const Tooltip: React.FC = () => {
   };
 
   useEffect(() => {
+    handleMouseMove(raton as MouseEvent);
     window.addEventListener('mousemove', handleMouseMove);
 
     return () => {

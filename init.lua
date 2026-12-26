@@ -86,7 +86,7 @@ else
     client = {
         player = lib.player:new(-1),
         autoreload = GetConvarBool('inventory:autoreload', false),
-        screenblur = GetConvarBool('inventory:screenblur', true),
+        screenblur = GetConvarBool('inventory:screenblur', false),
         keys = json.decode(GetConvar('inventory:keys', '')) or { 'F2', 'K', 'TAB' },
         enablekeys = json.decode(GetConvar('inventory:enablekeys', '[249]')),
         aimedfiring = GetConvarBool('inventory:aimedfiring', false),

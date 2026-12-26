@@ -10,6 +10,7 @@ export default defineConfig({
     outDir: 'build',
     target: 'esnext',
     emptyOutDir: true,
+    assetsInlineLimit: 300000,
     rolldownOptions: {
       output: {
         assetFileNames: 'assets/[name][extname]',

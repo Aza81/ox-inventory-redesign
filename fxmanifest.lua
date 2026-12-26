@@ -28,7 +28,11 @@ server_scripts {
     'init.lua'
 }
 
-client_script 'init.lua'
+client_scripts {
+    'init.lua',
+    'nd/config.lua',
+    'nd/cliente.lua',
+}
 
 ui_page 'web/build/index.html'
 
